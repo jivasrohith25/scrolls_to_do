@@ -1,0 +1,194 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  font-family: 'Ink Free', 'Segoe Print', 'Comic Sans MS', cursive;
+}
+
+#nail {
+  position: absolute;
+  left: calc(50% - 6px);
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e4e4e4, #7a7a7a 55%, #2b2b2b);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .55);
+  z-index: 10;
+}
+
+#rig {
+  position: absolute;
+  inset: 0;
+  transform-origin: 190px 8px; /* the nail */
+  will-change: transform;
+}
+
+#rope { position: absolute; left: 0; top: 0; overflow: visible; }
+
+/* ---------- paper ---------- */
+#paper {
+  position: absolute;
+  left: 65px;          /* 190 - 250/2 */
+  width: 250px;
+  overflow: hidden;
+  filter: drop-shadow(2px 6px 6px rgba(0, 0, 0, .35));
+}
+#paperbg { position: absolute; left: 0; top: 0; }
+
+#content {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 250px;
+  box-sizing: border-box;
+  padding: 22px 26px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  color: #140a03;
+}
+
+h1 {
+  margin: 0;
+  font-size: 30px;
+  text-align: center;
+  font-weight: 700;
+  color: #140a03;
+  letter-spacing: 1px;
+}
+#date { text-align: center; font-size: 13px; opacity: .9; font-weight: 700; margin-top: -2px; }
+.flourish { width: 100%; height: 12px; margin: 4px 0 2px; }
+
+#list {
+  list-style: none;
+  margin: 4px 0 6px;
+  padding: 0 2px 0 0;
+  overflow-y: auto;
+  flex: 1;
+}
+#list::-webkit-scrollbar { width: 5px; }
+#list::-webkit-scrollbar-thumb { background: rgba(90, 50, 20, .35); border-radius: 3px; }
+
+#list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 700;
+  border-bottom: 1px dashed rgba(40, 20, 5, .4);
+  animation: ink-in .35s ease-out;
+}
+@keyframes ink-in { from { opacity: 0; transform: translateX(-6px); } }
+
+.box {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+  border: 2px solid #140a03;
+  border-radius: 4px 6px 3px 5px;
+  cursor: pointer;
+  position: relative;
+}
+li.done .box::after {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: -9px;
+  font-size: 21px;
+  color: #8e1a12;
+  font-weight: 700;
+}
+
+.txt { flex: 1; word-break: break-word; cursor: text; outline: none; }
+.ink {
+  background: linear-gradient(#8e1a12, #8e1a12) no-repeat 0 62% / 0% 2px;
+  -webkit-box-decoration-break: clone;
+  transition: background-size .35s ease, opacity .35s;
+}
+li.done .ink { background-size: 100% 2px; opacity: .7; }
+
+.x {
+  flex: none;
+  opacity: 0;
+  cursor: pointer;
+  color: #8e1a12;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0 2px;
+  transition: opacity .15s;
+}
+li:hover .x { opacity: .8; }
+
+#newTask {
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px dashed #6b4320;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #140a03;
+  outline: none;
+  padding: 4px 2px;
+}
+#newTask::placeholder { color: rgba(20, 10, 3, .65); }
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  opacity: .95;
+  margin-top: 6px;
+}
+footer a { cursor: pointer; text-decoration: underline; }
+
+/* ---------- rollers ---------- */
+.roller {
+  position: absolute;
+  left: 57px;          /* 190 - 266/2 */
+  width: 266px;
+  box-sizing: border-box;
+  border: 2px solid #3a1d0b;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #9c7840 0%, #f2e4bb 32%, #e6d09a 62%, #8a6630 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .35), inset 0 -3px 4px rgba(0, 0, 0, .2);
+  cursor: pointer;
+}
+/* wooden end knobs */
+.roller::before, .roller::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: calc(100% + 8px);
+  border-radius: 5px;
+  border: 1.5px solid #24110a;
+  background: linear-gradient(to bottom, #4a240e, #a8672f 40%, #6b3a18 70%, #2e160a);
+}
+.roller::before { left: -14px; }
+.roller::after { right: -14px; }
+
+#top { height: 26px; }
+
+#seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 48% 52% 45% 55% / 52% 46% 54% 48%;
+  background: radial-gradient(circle at 38% 35%, #e0503a, #a5241a 55%, #6e130c);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .45), inset 0 0 0 3px rgba(0, 0, 0, .15);
+  color: #f6e3c0;
+  font: 700 15px/34px Georgia, serif;
+  text-align: center;
+  pointer-events: none;
+}

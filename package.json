@@ -1,0 +1,12 @@
+{
+  "name": "scroll-todo",
+  "version": "1.0.0",
+  "description": "A hanging parchment to-do scroll for the desktop",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.6.1"
+  }
+}
